@@ -1,0 +1,17 @@
+name = "api"
+main = "src/index.ts"
+compatibility_date = "2024-03-22"
+
+# KV Namespace binding
+kv_namespaces = [
+  { binding = "GALLERY_METADATA", id = "2c9925a9585d4556829b33969d4d19a1", preview_id = "e76a3f8518874114af25f06903168f44" }
+]
+
+# The account hash will be injected from environment variables
+[vars]
+CLOUDFLARE_ACCOUNT_HASH = ""
+
+# Local development
+[dev]
+port = 8787
+local_protocol = "http" 
