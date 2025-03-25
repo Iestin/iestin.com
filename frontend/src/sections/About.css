@@ -1,6 +1,6 @@
 .aboutContent {
     display: flex;
-    gap: 4rem;
+    gap: 2rem;
     align-items: flex-start;
     flex-wrap: wrap;
 }
@@ -8,7 +8,6 @@
 .profileImage {
     flex: 1;
     min-width: 300px;
-    position: sticky;
     top: 100px;
 }
 
@@ -35,4 +34,19 @@
 
 .aboutText p:last-child {
     margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    .aboutContent {
+        gap: 4rem;
+    }
+
+    .profileImage {
+        flex: 1;
+        min-width: 300px;
+        position: sticky;
+        padding-top: 25px;
+        padding-bottom: 50px;
+        top: 100px;
+    }
 }

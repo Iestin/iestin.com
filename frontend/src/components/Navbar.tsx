@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import styles from '../styles/Navbar.module.css';
+import './Navbar.css';
 
 function Navbar() {
     return (
-        <nav className={styles.navbar}>
-            <div className={styles.navContent}>
-                <Link to="/" className={styles.logo}>
+        <nav className={"navbar"}>
+            <div className={"navContent"}>
+                <Link to="/" className={"logo"}>
                     Iestin Evans
                 </Link>
-                <ul className={styles.navLinks}>
+                <ul className={"navLinks"}>
                     <li>
                         <Link to="/about">About</Link>
                     </li>
