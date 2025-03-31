@@ -1,14 +1,3 @@
-.gallery {
-  padding: 4rem 0;
-}
-
-.gallery h2 {
-  text-align: center;
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
-  color: var(--text-color);
-}
-
 .gallery-filters {
   display: flex;
   justify-content: center;

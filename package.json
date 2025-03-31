@@ -1,19 +1,15 @@
 {
-  "name": "personal-site-monorepo",
+  "name": "iestin-evans-portfolio",
   "version": "1.0.0",
   "private": true,
   "workspaces": [
-    "frontend",
-    "api"
+    "frontend"
   ],
   "scripts": {
     "dev": "npm run dev:frontend",
     "dev:frontend": "npm run dev --workspace=frontend",
-    "dev:api": "npm run dev --workspace=api",
-    "build": "npm run build:frontend && npm run build:api",
+    "build": "npm run build:frontend",
     "build:frontend": "npm run build --workspace=frontend",
-    "build:api": "npm run build --workspace=api",
-    "deploy:api": "npm run deploy --workspace=api",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,scss,md}\""

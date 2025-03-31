@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { galleryData, GalleryItem } from '../data/gallery';
 import './Gallery.css';
 
-function Gallery() {
+function Gallery({ id }: { id: string }) {
   const [filter, setFilter] = useState('all');
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -24,7 +24,7 @@ function Gallery() {
   };
 
   return (
-    <section className="gallery">
+    <section id={id} className="section">
       <div className="container">
         <h2>Photo Gallery</h2>
         <div className="gallery-filters">
