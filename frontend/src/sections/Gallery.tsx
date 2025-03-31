@@ -1,57 +1,103 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
+import { galleryData, GalleryItem } from '../data/gallery';
 import './Gallery.css';
 
 function Gallery() {
-    const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState('all');
+  const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
-    return (
-        <section className="gallery">
-            <div className="container">
-                <h2>Photo Gallery</h2>
-                <div className="gallery-filters">
-                    <button
-                        className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
-                        onClick={() => setFilter('all')}
-                    >
-                        All
-                    </button>
-                    <button
-                        className={`filter-btn ${filter === 'nature' ? 'active' : ''}`}
-                        onClick={() => setFilter('nature')}
-                    >
-                        Nature
-                    </button>
-                    <button
-                        className={`filter-btn ${filter === 'wildlife' ? 'active' : ''}`}
-                        onClick={() => setFilter('wildlife')}
-                    >
-                        Wildlife
-                    </button>
-                    <button
-                        className={`filter-btn ${filter === 'landscapes' ? 'active' : ''}`}
-                        onClick={() => setFilter('landscapes')}
-                    >
-                        Landscapes
-                    </button>
-                    <button
-                        className={`filter-btn ${filter === 'architecture' ? 'active' : ''}`}
-                        onClick={() => setFilter('architecture')}
-                    >
-                        Architecture
-                    </button>
-                    <button
-                        className={`filter-btn ${filter === 'misc' ? 'active' : ''}`}
-                        onClick={() => setFilter('misc')}
-                    >
-                        Misc
-                    </button>
-                </div>
-                <div className="gallery-grid">
-                    {/* Gallery items will be populated dynamically */}
-                </div>
+  const filteredItems =
+    filter === 'all'
+      ? galleryData
+      : galleryData.filter(item => item.categories.includes(filter as any));
+
+  const openModal = (image: GalleryItem) => {
+    setSelectedImage(image);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    setSelectedImage(null);
+    setIsFullscreen(false);
+    document.body.style.overflow = '';
+  };
+
+  return (
+    <section className="gallery">
+      <div className="container">
+        <h2>Photo Gallery</h2>
+        <div className="gallery-filters">
+          {['all', 'nature', 'wildlife', 'landscapes', 'architecture', 'misc'].map(category => (
+            <button
+              key={category}
+              className={`filter-btn ${filter === category ? 'active' : ''}`}
+              onClick={() => setFilter(category)}
+            >
+              {category.charAt(0).toUpperCase() + category.slice(1)}
+            </button>
+          ))}
+        </div>
+        <div className="gallery-grid">
+          {filteredItems.map(item => (
+            <div key={item.id} className="gallery-item show" onClick={() => openModal(item)}>
+              <img src={item.imageUrl} alt={item.title} />
+              <div className="image-overlay">
+                <h3>{item.title}</h3>
+              </div>
+              <div className="category-tags">
+                {item.categories.map(cat => (
+                  <span key={cat} className="category-tag">
+                    {cat}
+                  </span>
+                ))}
+              </div>
             </div>
-        </section>
-    );
+          ))}
+        </div>
+      </div>
+
+      {selectedImage && (
+        <div className={`modal ${selectedImage ? 'show' : ''}`} onClick={closeModal}>
+          <div className="modal-content" onClick={e => e.stopPropagation()}>
+            <span className="close-modal" onClick={closeModal}>
+              &times;
+            </span>
+            <div className="modal-image-container">
+              <img src={selectedImage.imageUrl} alt={selectedImage.title} className="modal-image" />
+              <div className="expand-button" onClick={() => setIsFullscreen(true)}>
+                <i className="fas fa-expand"></i>
+              </div>
+            </div>
+            <div className="modal-info">
+              <h3 className="modal-title">{selectedImage.title}</h3>
+              <p className="modal-description">{selectedImage.description}</p>
+              <div className="modal-tags">
+                {selectedImage.categories.map(cat => (
+                  <span key={cat} className="tag">
+                    {cat}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div
+            className={`fullscreen-view ${isFullscreen ? 'show' : ''}`}
+            onClick={() => setIsFullscreen(false)}
+          >
+            <img
+              src={selectedImage.imageUrl}
+              alt={selectedImage.title}
+              className="fullscreen-image"
+            />
+            <span className="close-fullscreen" onClick={() => setIsFullscreen(false)}>
+              &times;
+            </span>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }
 
-export default Gallery; 
+export default Gallery;
