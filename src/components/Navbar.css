@@ -23,6 +23,17 @@
   font-weight: bold;
   color: var(--text-color);
   text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .nav-links {
@@ -31,15 +42,28 @@
   list-style: none;
 }
 
-.nav-links a {
+.nav-link {
   color: var(--text-color);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: inherit;
+  border-radius: 4px;
 }
 
-.nav-links a:hover {
+.nav-link:hover {
   color: var(--primary-color);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  background-color: rgba(var(--primary-color-rgb), 0.1);
 }
 
 .hamburger {
@@ -51,8 +75,14 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0;
+  padding: 4px;
   z-index: 10;
+  border-radius: 4px;
+}
+
+.hamburger:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
 }
 
 .bar {

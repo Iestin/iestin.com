@@ -8,7 +8,7 @@ function About({ id }: { id: string }) {
         <h2>About Me</h2>
         <div className={'aboutContent'}>
           <div className={'profileImage'}>
-            <img src={profileImage} alt="Profile Picture" />
+            <img src={profileImage} alt="Iestin Evans" />
           </div>
           <div className={'aboutText'}>
             <div className={'aboutProfessional'}>

@@ -1,16 +1,13 @@
 # Dependencies
 node_modules/
-**/node_modules/
 
 # Build outputs
 dist/
-**/dist/
 
 # Environment files
 .env
 .env.*
 !.env.example
-**/.dev.vars
 
 # IDE/Editor
 .vscode/
@@ -22,22 +19,14 @@ dist/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-**/*.log
+*.log
 
 # System files
 .DS_Store
 Thumbs.db
 
-# Cloudflare
-.wrangler/
-**/.wrangler/
-
-# Frontend specific
-frontend/public/images/
-frontend/.vite/
-
-# Root directory cleanup
-/src/
+# Vite
+.vite/
 
 # ESLint cache
-.eslintcache 
+.eslintcache

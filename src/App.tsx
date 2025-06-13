@@ -1,9 +1,9 @@
+import Footer from './components/Footer';
 import Navbar from './components/Navbar';
-import Home from './sections/Home';
 import About from './sections/About';
 import Experience from './sections/Experience';
 import Gallery from './sections/Gallery';
-import Footer from './components/Footer';
+import Home from './sections/Home';
 
 function App() {
   return (

@@ -1,0 +1,9 @@
+:root {
+  --primary-color: #2c4a3c; /* Deep forest green */
+  --primary-color-rgb: 44, 74, 60; /* Primary color RGB for alpha */
+  --secondary-color: #a67c52; /* Warm wood brown */
+  --text-color: #2b2118; /* Dark bark brown */
+  --light-bg: #f4f1eb; /* Soft parchment */
+  --accent-color: #8b9d77; /* Sage green */
+  --transition: all 0.3s ease;
+}

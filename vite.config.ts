@@ -23,13 +23,7 @@ export default defineConfig({
     port: 3000,
     open: true,
     strictPort: true,
-    host: 'localhost',
-    proxy: {
-      '/api': {
-        target: 'http://localhost:8787',
-        changeOrigin: true
-      }
-    }
+    host: 'localhost'
   },
   build: {
     outDir: 'dist',
