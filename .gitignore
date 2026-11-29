@@ -1,32 +1,6 @@
-# Dependencies
-node_modules/
-
-# Build outputs
-dist/
-
-# Environment files
+node_modules
+dist
+.vite
+*.local
+public/_photos
 .env
-.env.*
-!.env.example
-
-# IDE/Editor
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Debug logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-*.log
-
-# System files
-.DS_Store
-Thumbs.db
-
-# Vite
-.vite/
-
-# ESLint cache
-.eslintcache

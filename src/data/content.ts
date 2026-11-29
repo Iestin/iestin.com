@@ -1,0 +1,166 @@
+// Placeholder copy. Replace with the final text from the resume and project write-ups.
+
+export interface Role {
+  title: string;
+  dates: string;
+  points: string[];
+}
+
+export const employer = 'Tech Abilities, LLC (Earnware)';
+
+export const roles: Role[] = [
+  {
+    title: 'Senior Software Developer',
+    dates: 'June 2023 – Present',
+    points: [
+      'Own the backend of a daily lead-distribution pipeline, working directly with the Co-Owner and the Director of Delivery.',
+      'Re-architected the pipeline onto PostgreSQL with staged migrations and a written rollout plan.',
+      'Trained two developers through onboarding, pairing and code review.',
+    ],
+  },
+  {
+    title: 'Software Engineer',
+    dates: 'March 2019 – June 2023',
+    points: [
+      'Built an email service provider integration, contact sharing between brands and automated DNS management.',
+      'Migrated platform configuration to AWS Secrets Manager.',
+      'Built reporting and admin tools in React and TypeScript.',
+    ],
+  },
+];
+
+export const skills: Array<{ group: string; items: string }> = [
+  { group: 'Languages', items: 'TypeScript, JavaScript, SQL, Python, C#, C++, Java' },
+  { group: 'Backend', items: 'Node.js, REST APIs, Docker, CI/CD' },
+  { group: 'Frontend', items: 'React' },
+  { group: 'AWS', items: 'Lambda, ECS, CDK' },
+  { group: 'Data', items: 'PostgreSQL, DynamoDB, Elasticsearch, Redis' },
+  { group: 'Other', items: 'Unity, AI-assisted development (Claude Code)' },
+];
+
+export interface ProjectSection {
+  title: string;
+  paras: string[];
+}
+
+export interface Project {
+  slug: string;
+  name: string;
+  tagline: string;
+  stack: string[];
+  body: string[];
+  sections?: ProjectSection[];
+  link?: string;
+  linkLabel?: string;
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'health-diary',
+    name: 'Health diary',
+    tagline: 'A private health diary that looks for patterns in how you feel',
+    stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Next.js', 'React Native'],
+    body: [
+      'A web and mobile app for logging symptoms, meals, medication and sleep, and for finding out what might be linked to what. I use it myself, so the code is private.',
+    ],
+    sections: [
+      {
+        title: 'Pattern detection',
+        paras: [
+          'The core is statistics, not a language model. The detector compares what happened on a day with how I felt that day and up to two days later.',
+          "It scores each pair with Fisher's exact test and relative risk, then applies a Benjamini-Hochberg correction so that testing hundreds of pairs doesn't produce false links.",
+          'About 20 kinds of data feed it, from foods and nutrients to sleep, weather and heart rate.',
+        ],
+      },
+      {
+        title: 'AI assistant',
+        paras: [
+          'A chat assistant answers questions about your own entries, using about 15 tools to look things up.',
+          'It is told not to diagnose. Questions about cause go through the detector, so the answer comes from the numbers and not from a guess.',
+        ],
+      },
+      {
+        title: 'Privacy',
+        paras: [
+          'Health data is encrypted field by field with AES-256-GCM.',
+          'A second model call judges whether a detected link is plausible. Only the two names in the pair are sent, never the entries behind them.',
+        ],
+      },
+      {
+        title: 'Running it',
+        paras: [
+          'Tests run on every change, the database is backed up nightly in encrypted form, and the hosting suspends when idle to keep the cost low.',
+        ],
+      },
+      {
+        title: 'How it was built',
+        paras: [
+          'I built it with heavy AI assistance, using Claude Code. I designed the system, directed the work and reviewed the code.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'local-ai',
+    name: 'Local AI stack',
+    tagline: 'Three tools for running AI models on my own hardware',
+    stack: ['Python', 'Flask', 'Ollama', 'Docker', 'SQLite', 'Claude Code'],
+    body: [
+      'Small open models run well on a home machine, but out of the box they can only chat. These three projects fit together to make them useful: a proxy that gives every model tools, a chat app, and a pipeline that puts the models to work writing code.',
+    ],
+    sections: [
+      {
+        title: 'hooty-ai: the proxy',
+        paras: [
+          'Sits between any app and Ollama, the program that runs the models. Apps talk to it exactly as they would to Ollama, and every model gains tools: web search, a calculator, reading files and web pages, sandboxed Python and a persistent memory.',
+          "Models that can call tools do so directly. For the ones that can't, it works out what the question needs, runs the tool first and hands the model the result.",
+          'It also routes each request to a suitable model (coding, vision, reasoning or chat) and has a dashboard for managing models. This one is public.',
+        ],
+      },
+      {
+        title: 'cove-chat: the chat app',
+        paras: [
+          'A chat interface for local models that works from any device on my network, phone included.',
+          'It remembers facts across conversations and can search a personal knowledge base of uploaded documents, both using full-text search in SQLite.',
+        ],
+      },
+      {
+        title: 'code-conductor: task to pull request',
+        paras: [
+          'Give it a task and it produces a pull request for me to review. Claude Code plans the work and splits it into parts that touch different files. Local models draft the parts in parallel, with the work isolated in Docker containers. Claude Code then reviews the result, fixes what the local models got wrong, runs the tests and opens the pull request.',
+          'The order of steps is fixed in code, so the models do the work but never decide what happens next. A web page shows the logs live and has a screen for reviewing and merging.',
+          'I tested it by having it build a small aquarium log app, which it did over 28 merged pull requests.',
+        ],
+      },
+      {
+        title: 'How it was built',
+        paras: ['All three were built with AI assistance. The designs and the decisions are mine.'],
+      },
+    ],
+    link: 'https://github.com/Iestin/hooty-ai',
+    linkLabel: 'hooty-ai on GitHub',
+  },
+  {
+    slug: 'this-site',
+    name: 'This site',
+    tagline: 'A desktop in the browser',
+    stack: ['React', 'TypeScript', 'Vite', 'Cloudflare R2'],
+    body: [
+      'The fourth version of iestin.com. The first three are in the trash.',
+    ],
+    sections: [
+      {
+        title: 'How it works',
+        paras: [
+          'The windows are a small window manager written for this site: dragging, resizing, stacking, minimising and keyboard focus, with no UI libraries.',
+          'Photos are not part of the site itself. They live in a Cloudflare R2 bucket beside a list of titles and tags, and the gallery builds its filters from that list. A small script resizes each photo, strips its location data and uploads it.',
+          'Shutterbug, the game, is written from scratch too. It has three levels, limited film and animals that each move in their own way.',
+        ],
+      },
+      {
+        title: 'How it was built',
+        paras: ['Built with Claude Code. I chose the design and directed the work.'],
+      },
+    ],
+  },
+];

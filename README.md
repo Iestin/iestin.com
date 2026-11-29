@@ -1,101 +1,36 @@
-# Personal Website
+# iestin.com v4
 
-A modern, responsive personal website built with React, TypeScript, and Vite. Features a clean, accessible design with a dynamic photo gallery and smooth navigation.
+Personal site as a small desktop: icons open draggable windows for Career, Projects, Photos and a mini game.
 
-## Features
-
-- Responsive design optimized for desktop and mobile
-- React with TypeScript for enhanced type safety and development experience
-- Dynamic photo gallery with category filtering
-- Modal view for detailed photo information
-- Accessibility-first design following WCAG 2.1 guidelines
-- Smooth animations and transitions
-- Local image hosting for fast loading
-
-## Project Structure
-
-```
-iestin-evans-portfolio/
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── Footer.tsx
-│   │   └── Navbar.tsx
-│   ├── sections/           # Page sections
-│   │   ├── About.tsx
-│   │   ├── Experience.tsx
-│   │   ├── Gallery.tsx
-│   │   └── Home.tsx
-│   ├── styles/             # Global styles and themes
-│   ├── data/               # Static data (gallery items)
-│   ├── assets/             # Images and static assets
-│   └── types/              # TypeScript type definitions
-├── public/                 # Static assets served directly
-├── package.json
-├── biome.json             # Biome configuration for linting/formatting
-├── tsconfig.json          # TypeScript configuration
-├── vite.config.ts         # Vite build configuration
-└── README.md
-```
-
-## Setup
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Start development server:
-   ```bash
-   npm run dev
-   ```
-
-3. Build for production:
-   ```bash
-   npm run build
-   ```
-
-4. Preview production build:
-   ```bash
-   npm run preview
-   ```
-
-## Development
-
-- **Build Tool**: Vite for fast development and optimized builds
-- **Framework**: React 18 with TypeScript for type safety
-- **Styling**: CSS modules for scoped component styling
-- **Code Quality**: Biome for fast linting and formatting
-- **Accessibility**: WCAG 2.1 AA compliance throughout
-
-## Available Scripts
+React 18 + TypeScript + Vite, no other runtime dependencies.
 
 ```bash
-npm run dev        # Start development server
-npm run build      # Build for production
-npm run preview    # Preview production build
-npm run lint       # Run Biome linter
-npm run lint:fix   # Run Biome linter with auto-fix
-npm run format     # Format code with Biome
-npm run check      # Run Biome check (lint + format)
+npm install
+npm run dev      # local dev server
+npm run build    # type-check and build to dist/
 ```
 
-## Accessibility Features
+## Layout
 
-- Semantic HTML structure with proper landmarks
-- Keyboard navigation support
-- Screen reader optimizations
-- High contrast ratios for text and interactive elements
-- Alternative text for all images
-- Focus management for modals and navigation
+- `src/wm.ts` — window manager state (open, focus, move, resize, minimise, maximise)
+- `src/Window.tsx` — window chrome with drag and resize
+- `src/apps/` — one file per app, registered in `src/apps/index.tsx`
+- `src/data/` — content (gallery items; career and project copy to come)
 
-## Contributing
+Content is placeholder for now.
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+## Photos
 
-## License
+Photo files are not kept in this repo. They live in a Cloudflare R2 bucket, next to a `photos.json` manifest that lists each photo's title, tags and image paths. The gallery builds its filter chips from the tags in that manifest.
 
-This project is licensed under the MIT License - see the LICENSE file for details. 
+```bash
+npm run photos -- add ./owl.jpg --title "Barred owl" --tags wildlife,owl,birds
+npm run photos -- list
+npm run photos -- tag <id> --tags wildlife,birds
+npm run photos -- title <id> --title "Nicobar pigeon"
+npm run photos -- remove <id>
+```
+
+`add` makes a 480px thumbnail and a 2000px web copy (both WebP, with EXIF and GPS data stripped), uploads them and updates the manifest. The original file is not uploaded.
+
+Add `--local` to any command to use `public/_photos` instead of R2, for trying things out in development. Credentials and the public photo URL go in `.env.local`; see `.env.example`.
