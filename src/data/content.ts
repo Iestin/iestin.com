@@ -1,4 +1,6 @@
-// Placeholder copy. Replace with the final text from the resume and project write-ups.
+import fetch2m from '../assets/projects/fetch-2m.webp';
+import fetch500k from '../assets/projects/fetch-500k.webp';
+import fetchScene from '../assets/projects/fetch-scene.webp';
 
 export interface Role {
   title: string;
@@ -38,9 +40,16 @@ export const skills: Array<{ group: string; items: string }> = [
   { group: 'Other', items: 'Unity, AI-assisted development (Claude Code)' },
 ];
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ProjectSection {
   title: string;
   paras: string[];
+  images?: ProjectImage[];
 }
 
 export interface Project {
@@ -50,11 +59,71 @@ export interface Project {
   stack: string[];
   body: string[];
   sections?: ProjectSection[];
+  /** YouTube video id, shown as an embedded player. */
+  video?: { id: string; title: string };
   link?: string;
   linkLabel?: string;
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'senior-project',
+    name: 'Senior project: machine learning in Unity',
+    tagline: 'Teaching a dog to fetch with reinforcement learning, 2018',
+    stack: ['Unity', 'C#', 'ML-Agents', 'TensorFlow', 'Reinforcement learning'],
+    body: [
+      'My senior project at SUNY Fredonia, done with a project partner in 2018, a few months after Unity released its machine-learning toolkit. We trained an agent, a "dog", by reinforcement learning: it starts out moving at random and learns from rewards and penalties alone.',
+    ],
+    video: { id: 'nn_Q-3JmBFo', title: 'Senior project showcase video' },
+    sections: [
+      {
+        title: 'Two tasks',
+        paras: [
+          'In the first, which we built together, the dog learns to find its owner on a 30 by 30 field. It can turn left, turn right or move forward, and it "sees" by casting 20 rays around itself. Reaching the owner earns +1 and leaving the field costs 1, with a tiny penalty every step so that it hurries.',
+          'The second, Fetch, I built on my own. The dog has to pick up a ball first and then bring it to its owner.',
+        ],
+        images: [
+          {
+            src: fetchScene,
+            alt: 'A green square field seen from above, with a small checkered cube, a red ball and a pale cylinder.',
+            caption: 'Fetch: the dog (checkered cube) heads for the ball, with its owner at the lower left.',
+          },
+        ],
+      },
+      {
+        title: 'Designing the rewards',
+        paras: [
+          'With small rewards, the dog learned to skip the ball. Fetching it took longer, every step cost a little, and so going straight to the owner scored better. That is the agent doing exactly what the numbers told it to.',
+          'I made the rewards much sharper: +2 for the ball, +20 for delivering it, a penalty for arriving without it and a bigger one for leaving the field. After that it fetched the ball most of the time.',
+        ],
+      },
+      {
+        title: 'How long to train',
+        paras: [
+          'The simple task levelled off after about 100,000 of its 500,000 training steps. Fetch was still improving unevenly at 500,000, and I estimated it had only worked out the goal at around 400,000.',
+          'Scaling by that ratio suggested 2 million steps. I ran it, and the curves took on the same shape as the simple task: reward climbing then flattening, random choices falling, episodes getting shorter.',
+        ],
+        images: [
+          {
+            src: fetch500k,
+            alt: 'Three training graphs for Fetch over 500,000 steps: reward rising unevenly, entropy falling with bumps, and episode length staying high before dropping.',
+            caption: 'Fetch at 500,000 steps: reward, randomness and episode length.',
+          },
+          {
+            src: fetch2m,
+            alt: 'The same three graphs for Fetch over 2 million steps, each levelling off cleanly.',
+            caption: 'Fetch at 2 million steps.',
+          },
+        ],
+      },
+      {
+        title: 'What it never learned',
+        paras: [
+          "Even after 2 million steps, if the dog couldn't see the ball it sometimes didn't bother looking and went straight to its owner. As I wrote in the paper, that's not much different from a real dog.",
+        ],
+      },
+    ],
+  },
   {
     slug: 'health-diary',
     name: 'Health diary',

@@ -44,11 +44,29 @@ export function ProjectDetail({ win }: AppProps) {
       {project.body.map((para) => (
         <p key={para}>{para}</p>
       ))}
+      {project.video && (
+        <div className="project-video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${project.video.id}`}
+            title={project.video.title}
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      )}
       {project.sections?.map((section) => (
         <section key={section.title} className="project-section">
           <h4>{section.title}</h4>
           {section.paras.map((para) => (
             <p key={para}>{para}</p>
+          ))}
+          {section.images?.map((image) => (
+            <figure key={image.src} className="project-figure">
+              <img src={image.src} alt={image.alt} loading="lazy" />
+              <figcaption>{image.caption}</figcaption>
+            </figure>
           ))}
         </section>
       ))}
