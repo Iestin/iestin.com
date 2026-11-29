@@ -92,7 +92,7 @@ export function App() {
           {apps
             .filter((a) => a.icon)
             .map((a, i) => (
-              <li key={a.id} style={{ rotate: `${[-2, 1.5, -1, 2.5, -1.5, 1, -2.5][i % 7]}deg` }}>
+              <li key={a.id} className={a.id === 'trash' ? 'is-trash' : undefined} style={{ rotate: `${[-2, 1.5, -1, 2.5, -1.5, 1, -2.5][i % 7]}deg` }}>
                 <button
                   type="button"
                   className={`icon${selected === a.id ? ' is-selected' : ''}`}

@@ -315,6 +315,14 @@ body::after {
   gap: 8px 12px;
 }
 
+/* The trash sits in the bottom corner, as on a real desktop, so it never wraps to the
+   top of a second column beside "About me". */
+.icons .is-trash {
+  position: absolute;
+  right: 16px;
+  bottom: 36px;
+}
+
 .icon {
   width: 96px;
   padding: 8px 4px 6px;
@@ -1091,6 +1099,10 @@ a {
   .desktop-hint,
   .menubar-clock {
     display: none;
+  }
+
+  .icons .is-trash {
+    position: static;
   }
 
   .icons {
