@@ -1,3 +1,6 @@
+import aquariumDark from '../assets/projects/aquarium-dark.webp';
+import aquariumLivestock from '../assets/projects/aquarium-livestock.webp';
+import aquariumLog from '../assets/projects/aquarium-log.webp';
 import fetch2m from '../assets/projects/fetch-2m.webp';
 import fetch500k from '../assets/projects/fetch-500k.webp';
 import fetchScene from '../assets/projects/fetch-scene.webp';
@@ -267,6 +270,66 @@ export const projects: Project[] = [
     ],
     link: 'https://iestin.com/p/stardew-crops/',
     linkLabel: 'Open the calculator',
+  },
+  {
+    slug: 'aquarium-diary',
+    name: 'Aquarium Diary',
+    tagline: 'An Android app for logging tanks, water and livestock',
+    stack: ['React', 'TypeScript', 'Capacitor', 'IndexedDB', 'Tailwind'],
+    body: [
+      'A diary for aquarium tanks, built for one Android phone. It records water tests, maintenance and everything that happens to the animals, and it keeps all of it on the phone.',
+    ],
+    sections: [
+      {
+        title: 'One timeline',
+        paras: [
+          'Six kinds of entry share one log: water tests, water changes, additive doses, filter cleanings, medical events and deaths. Each tank shows them as a single timeline, grouped by day, with a filter for each kind.',
+          'Medical covers illness, injury, recovery, pregnancy, births, eggs and molting. Tapping any entry opens it for editing.',
+        ],
+        images: [
+          {
+            src: aquariumLog,
+            alt: 'Three phone screens: a list of two tanks with their latest water values, a tank log with a water test, a dose, a water change and snail eggs, and a menu of the six kinds of entry.',
+            caption: 'The tank list, one tank\'s log, and the menu for adding an entry.',
+          },
+        ],
+      },
+      {
+        title: 'Graphs and livestock',
+        paras: [
+          'Any water parameter can be graphed over 30 days, 90 days, a year or everything. Water changes are drawn as dashed lines, so you can see nitrate drop after each one.',
+          'Each tank lists its species with a count. Snails and shrimp are hard to count, so a count can be marked as an estimate and is shown as ~30.',
+          'Logging a death subtracts from the count and a birth adds to it. Editing or deleting the entry puts the numbers back. Tapping a species shows its history: when it was added, count changes, illnesses and deaths.',
+        ],
+        images: [
+          {
+            src: aquariumLivestock,
+            alt: 'Three phone screens: a nitrate graph rising and falling with dashed lines at each water change, a livestock list with one count shown as about 30, and the history of the neon tetras.',
+            caption: 'Nitrate over 90 days, the livestock list, and one species\' history.',
+          },
+        ],
+      },
+      {
+        title: 'No server',
+        paras: [
+          'There is no account and no server. The data lives in the phone\'s own database, and a backup is a single file exported through Android\'s share sheet. Backups from older versions still import.',
+          'It is a web app wrapped as an Android app with Capacitor. Tests cover the parts that change data, and every push runs them and publishes a signed build, so an update installs over the last version and keeps the data.',
+        ],
+      },
+      {
+        title: 'The look',
+        paras: [
+          'The header is a water gradient with a wave for its bottom edge, and each kind of entry has its own icon tile. Dark mode follows the phone\'s setting.',
+        ],
+        images: [
+          {
+            src: aquariumDark,
+            alt: 'The same app in dark mode: the tank list, a tank log and the medical form with Molted selected, in deep navy with teal accents.',
+            caption: 'Dark mode, with the medical form on the right.',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'this-site',
