@@ -165,12 +165,6 @@ export const projects: Project[] = [
           'Tests run on every change, the database is backed up nightly in encrypted form, and the hosting suspends when idle to keep the cost low.',
         ],
       },
-      {
-        title: 'How it was built',
-        paras: [
-          'I built it with heavy AI assistance, using Claude Code. I designed the system, directed the work and reviewed the code.',
-        ],
-      },
     ],
   },
   {
@@ -204,10 +198,6 @@ export const projects: Project[] = [
           'The order of steps is fixed in code, so the models do the work but never decide what happens next. A web page shows the logs live and has a screen for reviewing and merging.',
           'I tested it by having it build a small aquarium log app, which it did over 28 merged pull requests.',
         ],
-      },
-      {
-        title: 'How it was built',
-        paras: ['All three were built with AI assistance. The designs and the decisions are mine.'],
       },
     ],
     link: 'https://github.com/Iestin/hooty-ai',
@@ -274,10 +264,6 @@ export const projects: Project[] = [
           },
         ],
       },
-      {
-        title: 'How it was built',
-        paras: ['Built with Claude Code. I chose the design and directed the work.'],
-      },
     ],
     link: 'https://iestin.com/p/stardew-crops/',
     linkLabel: 'Open the calculator',
@@ -298,10 +284,6 @@ export const projects: Project[] = [
           'Photos are not part of the site itself. They live in a Cloudflare R2 bucket beside a list of titles and tags, and the gallery builds its filters from that list. A small script resizes each photo, strips its location data and uploads it.',
           'Shutterbug, the game, is written from scratch too. It has three levels, limited film and animals that each move in their own way.',
         ],
-      },
-      {
-        title: 'How it was built',
-        paras: ['Built with Claude Code. I chose the design and directed the work.'],
       },
     ],
   },
