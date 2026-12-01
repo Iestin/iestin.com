@@ -1,7 +1,10 @@
 import fetch2m from '../assets/projects/fetch-2m.webp';
 import fetch500k from '../assets/projects/fetch-500k.webp';
 import fetchScene from '../assets/projects/fetch-scene.webp';
+import stardewNight from '../assets/projects/stardew-night.webp';
+import stardewPlan from '../assets/projects/stardew-plan.webp';
 import stardewSummer from '../assets/projects/stardew-summer.webp';
+import stardewTrees from '../assets/projects/stardew-trees.webp';
 
 export interface Role {
   title: string;
@@ -220,16 +223,33 @@ export const projects: Project[] = [
     ],
     sections: [
       {
-        title: 'What it does',
+        title: 'Season tables',
         paras: [
           'Each season has a table of every crop: harvests, costs, revenue and profit, sortable by any column. Fruit trees get a table of their own, with profit over three years, how much fruit the first season gives and the date a sapling pays for itself.',
-          'Custom tables are for planning a real farm. You pick crops, plant days, plot counts, fertilizer, where the seeds come from and your professions, and add fruit trees outdoors or in the greenhouse. Tables save in the browser and can be exported to a file, to back them up or move them to another device.',
         ],
         images: [
           {
             src: stardewSummer,
             alt: 'A wooden sign reading Stardew Crop Margins above a parchment table of summer crops, sorted by profit with Starfruit at the top.',
             caption: 'The summer table, sorted by profit.',
+          },
+          {
+            src: stardewTrees,
+            alt: 'A table of spring fruit trees, Cherry and Apricot, with their three-year profit, sapling and fruit prices, first-season fruit and payback date.',
+            caption: 'Spring fruit trees, planted on Winter 1 so the first season is full.',
+          },
+        ],
+      },
+      {
+        title: 'Planning a farm',
+        paras: [
+          'Custom tables are for planning a real farm. You pick crops, plant days, plot counts, fertilizer, where the seeds come from and your professions, and add fruit trees outdoors or in the greenhouse. Tables save in the browser and can be exported to a file, to back them up or move them to another device.',
+        ],
+        images: [
+          {
+            src: stardewPlan,
+            alt: 'A custom plan named Year 2 spring, with cauliflower, potato and strawberry rows, two fruit tree rows and totals for cost, revenue and profit.',
+            caption: 'A plan for a second spring: three crops, four cherry trees in the greenhouse and two apple trees outside.',
           },
         ],
       },
@@ -245,6 +265,13 @@ export const projects: Project[] = [
         title: 'The look',
         paras: [
           'Wooden frames, parchment, pixel fonts and trees that change colour with the season. All of it is drawn for this app in CSS and small grids of text, not taken from the game.',
+        ],
+        images: [
+          {
+            src: stardewNight,
+            alt: 'The fall fruit tree table at night, above a dark blue sky and orange pixel-art trees standing on grass.',
+            caption: 'Night mode follows the system setting. In fall the trees turn orange.',
+          },
         ],
       },
       {
