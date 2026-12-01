@@ -1,9 +1,16 @@
-import { employer, roles, skills } from '../data/content';
+import { employer, profiles, roles, skills } from '../data/content';
 
 export function Career() {
   return (
     <div className="prose">
       <p className="eyebrow">Career</p>
+      <p className="link-row">
+        {profiles.map((profile) => (
+          <a key={profile.url} href={profile.url} target="_blank" rel="noreferrer">
+            {profile.label}
+          </a>
+        ))}
+      </p>
       <h3>{employer}</h3>
       <ol className="timeline">
         {roles.map((role) => (

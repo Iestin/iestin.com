@@ -4,6 +4,8 @@ import aquariumLog from '../assets/projects/aquarium-log.webp';
 import fetch2m from '../assets/projects/fetch-2m.webp';
 import fetch500k from '../assets/projects/fetch-500k.webp';
 import fetchScene from '../assets/projects/fetch-scene.webp';
+import recallFetchEpisode from '../assets/projects/recall-fetch-episode.webp';
+import recallFetchTrees from '../assets/projects/recall-fetch-trees.webp';
 import stardewNight from '../assets/projects/stardew-night.webp';
 import stardewPlan from '../assets/projects/stardew-plan.webp';
 import stardewSummer from '../assets/projects/stardew-summer.webp';
@@ -14,6 +16,12 @@ export interface Role {
   dates: string;
   points: string[];
 }
+
+/** Profile links shown at the top of Career. */
+export const profiles: Array<{ label: string; url: string }> = [
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/iestin/' },
+  { label: 'GitHub', url: 'https://github.com/Iestin' },
+];
 
 export const employer = 'Tech Abilities, LLC (Earnware)';
 
@@ -70,6 +78,8 @@ export interface Project {
   video?: { id: string; title: string };
   link?: string;
   linkLabel?: string;
+  /** Public GitHub repository, shown as a "Code on GitHub" link. */
+  repo?: string;
 }
 
 export const projects: Project[] = [
@@ -127,6 +137,66 @@ export const projects: Project[] = [
         title: 'What it never learned',
         paras: [
           "Even after 2 million steps, if the dog couldn't see the ball it sometimes didn't bother looking and went straight to its owner. As I wrote in the paper, that's not much different from a real dog.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'recall-and-fetch',
+    name: 'Recall and Fetch',
+    tagline: 'My 2018 senior project, rebuilt in Python',
+    stack: ['Python', 'PyTorch', 'Gymnasium', 'Stable-Baselines3', 'Reinforcement learning'],
+    body: [
+      'Eight years after my senior project, I am rebuilding it without Unity. The same two games are now plain Python, and the goal is to write the learning algorithm, PPO, myself instead of taking it from a toolkit. It is still in progress.',
+    ],
+    sections: [
+      {
+        title: 'The same two games',
+        paras: [
+          'Both are played on a 30 by 30 field with no walls, using the rewards from the 2018 paper. In Recall the dog learns to go to its owner; the name is the dog-training term for coming when called. In Fetch it has to pick up a ball first.',
+          'One thing changed. In 2018 the dog picked the ball up by touching it. Now picking up is an action the dog has to choose, with a switch for the old behaviour so the two can be compared. The dog is also told whether it is carrying the ball, because its 20 rays of sight cannot see a ball it is holding.',
+          'The drawings are made to work without colour: every kind of object has its own shape.',
+        ],
+        images: [
+          {
+            src: recallFetchEpisode,
+            alt: 'An animated top-down view of a square field. A blue dart, the dog, curves up to a green circle, the ball, then carries it to an orange star, the owner, leaving a dashed trail.',
+            caption: 'A dog trained for 500,000 steps fetches the ball and brings it to its owner.',
+          },
+        ],
+      },
+      {
+        title: 'Checking the games first',
+        paras: [
+          'Reinforcement learning fails quietly. A bug usually shows up as an agent that does not learn, not as a crash. So before writing my own PPO, I trained both games with an existing one, from Stable-Baselines3, to prove they can be learned.',
+          'Each trained dog was scored over 1,000 games on layouts it had never started from. Recall reached 100% after 500,000 steps. Fetch averaged 83% across five training runs, and 98.5% after 2 million steps. A dog moving at random manages 6.5% and 0.1%.',
+        ],
+      },
+      {
+        title: 'What the numbers showed',
+        paras: [
+          'Results vary a lot from one training run to the next. A single run made choosing to pick up look better than automatic pickup. Five runs each showed no real difference.',
+          'The shortcut from 2018 came back too. At 500,000 steps, the most common failure in Fetch is going straight to the owner without the ball. By 2 million steps it happens in fewer than 1 game in 200.',
+        ],
+      },
+      {
+        title: 'Trees and squirrels',
+        paras: [
+          'Beyond 2018, the field can now have trees, which block both movement and sight, and squirrels to chase. Chasing one pays a little, but less than reaching the owner, so the question is whether the dog learns to pass up a small reward nearby for a bigger one further off.',
+          'The squirrel can learn as well. Dog and squirrel train in turns, and whichever is not learning is frozen, so to the learner it is just part of the game.',
+        ],
+        images: [
+          {
+            src: recallFetchTrees,
+            alt: 'Four fields side by side, each with hatched circles for trees, a pink diamond for a squirrel, an orange star for the owner and a blue dart for the dog with a dashed trail.',
+            caption: 'Four games against squirrels that are learning too. Trees are hatched circles and squirrels are diamonds.',
+          },
+        ],
+      },
+      {
+        title: 'Still to do',
+        paras: [
+          'Writing PPO from scratch in PyTorch and testing it on a standard problem first, then training both games with it and comparing the curves with the ones from 2018.',
         ],
       },
     ],
@@ -270,6 +340,7 @@ export const projects: Project[] = [
     ],
     link: 'https://iestin.com/p/stardew-crops/',
     linkLabel: 'Open the calculator',
+    repo: 'https://github.com/Iestin/stardew-crops',
   },
   {
     slug: 'aquarium-diary',
@@ -330,6 +401,9 @@ export const projects: Project[] = [
         ],
       },
     ],
+    link: 'https://github.com/Iestin/aquarium-diary/releases/latest',
+    linkLabel: 'Download for Android',
+    repo: 'https://github.com/Iestin/aquarium-diary',
   },
   {
     slug: 'this-site',
@@ -349,5 +423,6 @@ export const projects: Project[] = [
         ],
       },
     ],
+    repo: 'https://github.com/Iestin/iestin.com',
   },
 ];

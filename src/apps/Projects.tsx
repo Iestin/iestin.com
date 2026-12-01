@@ -70,11 +70,18 @@ export function ProjectDetail({ win }: AppProps) {
           ))}
         </section>
       ))}
-      {project.link && (
-        <p>
-          <a href={project.link} target="_blank" rel="noreferrer">
-            {project.linkLabel ?? 'View the code'}
-          </a>
+      {(project.link || project.repo) && (
+        <p className="link-row">
+          {project.link && (
+            <a href={project.link} target="_blank" rel="noreferrer">
+              {project.linkLabel ?? 'View the code'}
+            </a>
+          )}
+          {project.repo && (
+            <a href={project.repo} target="_blank" rel="noreferrer">
+              Code on GitHub
+            </a>
+          )}
         </p>
       )}
     </div>

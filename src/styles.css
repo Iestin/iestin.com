@@ -1165,3 +1165,10 @@ a {
     transform: scale(1);
   }
 }
+
+/* A row of links, e.g. profile links in Career or a project's site + code links. */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
