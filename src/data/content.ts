@@ -1,6 +1,7 @@
 import fetch2m from '../assets/projects/fetch-2m.webp';
 import fetch500k from '../assets/projects/fetch-500k.webp';
 import fetchScene from '../assets/projects/fetch-scene.webp';
+import stardewSummer from '../assets/projects/stardew-summer.webp';
 
 export interface Role {
   title: string;
@@ -208,6 +209,51 @@ export const projects: Project[] = [
     ],
     link: 'https://github.com/Iestin/hooty-ai',
     linkLabel: 'hooty-ai on GitHub',
+  },
+  {
+    slug: 'stardew-crops',
+    name: 'Stardew crop margins',
+    tagline: 'A profit calculator for Stardew Valley crops and fruit trees',
+    stack: ['Svelte', 'TypeScript', 'Vite', 'Cloudflare Workers'],
+    body: [
+      'Years ago I made a spreadsheet of every Stardew Valley crop, one sheet per season, to work out which ones were worth the seeds. This is that spreadsheet rebuilt as a web app, with the planning tools the spreadsheet never had.',
+    ],
+    sections: [
+      {
+        title: 'What it does',
+        paras: [
+          'Each season has a table of every crop: harvests, costs, revenue and profit, sortable by any column. Fruit trees get a table of their own, with profit over three years, how much fruit the first season gives and the date a sapling pays for itself.',
+          'Custom tables are for planning a real farm. You pick crops, plant days, plot counts, fertilizer, where the seeds come from and your professions, and add fruit trees outdoors or in the greenhouse. Tables save in the browser and can be exported to a file, to back them up or move them to another device.',
+        ],
+        images: [
+          {
+            src: stardewSummer,
+            alt: 'A wooden sign reading Stardew Crop Margins above a parchment table of summer crops, sorted by profit with Starfruit at the top.',
+            caption: 'The summer table, sorted by profit.',
+          },
+        ],
+      },
+      {
+        title: 'Getting the numbers right',
+        paras: [
+          'My old spreadsheet counted one harvest too many for most crops. The last one has to be ready by day 28, so only 27 days are usable after planting on day 1.',
+          'Fertilizer and the Agriculturist profession speed crops up by adding their bonuses together, and the game rounds the days saved up, so the calculator does the same. Crops that grow across two seasons, like corn, keep producing through both.',
+          'Fruit trees are worked out day by day, because their fruit gets better every year and the first season is often only partly in season.',
+        ],
+      },
+      {
+        title: 'The look',
+        paras: [
+          'Wooden frames, parchment, pixel fonts and trees that change colour with the season. All of it is drawn for this app in CSS and small grids of text, not taken from the game.',
+        ],
+      },
+      {
+        title: 'How it was built',
+        paras: ['Built with Claude Code. I chose the design and directed the work.'],
+      },
+    ],
+    link: 'https://iestin.com/p/stardew-crops/',
+    linkLabel: 'Open the calculator',
   },
   {
     slug: 'this-site',
