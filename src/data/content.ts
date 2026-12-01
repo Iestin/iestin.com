@@ -147,7 +147,7 @@ export const projects: Project[] = [
     tagline: 'My 2018 senior project, rebuilt in Python',
     stack: ['Python', 'PyTorch', 'Gymnasium', 'Stable-Baselines3', 'Reinforcement learning'],
     body: [
-      'Eight years after my senior project, I am rebuilding it without Unity. The same two games are now plain Python, and the goal is to write the learning algorithm, PPO, myself instead of taking it from a toolkit. It is still in progress.',
+      'Eight years after my senior project, I am rebuilding it without Unity. The same two games are now plain Python, and the learning algorithm, PPO, is one I wrote myself instead of taking it from a toolkit. It is still in progress.',
     ],
     sections: [
       {
@@ -194,12 +194,14 @@ export const projects: Project[] = [
         ],
       },
       {
-        title: 'Still to do',
+        title: 'My own PPO',
         paras: [
-          'Writing PPO from scratch in PyTorch and testing it on a standard problem first, then training both games with it and comparing the curves with the ones from 2018.',
+          'The PPO is written from scratch in PyTorch, from the networks to the training loop, with tests for each part. It matches Stable-Baselines3 on CartPole, a standard test problem, and on Recall.',
+          'Next is training Fetch with it and comparing the curves with the ones from 2018.',
         ],
       },
     ],
+    repo: 'https://github.com/Iestin/recall-and-fetch',
   },
   {
     slug: 'health-diary',
