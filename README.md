@@ -12,7 +12,7 @@ npm run build    # type-check and build to dist/
 
 ## Layout
 
-- `src/wm.ts` — window manager state (open, focus, move, resize, minimise, maximise)
+- `src/wm.ts` — window manager state (open, focus, move, resize, minimize, maximize)
 - `src/Window.tsx` — window chrome with drag and resize
 - `src/apps/` — one file per app, registered in `src/apps/index.tsx`
 - `src/data/` — content (gallery items; career and project copy to come)

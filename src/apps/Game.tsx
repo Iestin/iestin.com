@@ -380,7 +380,7 @@ export function Game() {
     later(() => setPops((list) => list.filter((p) => p.id !== pop.id)), 700);
   };
 
-  /** Press the shutter with the viewfinder centred on `at` (field pixels). */
+  /** Press the shutter with the viewfinder centered on `at` (field pixels). */
   const shoot = (at: Point) => {
     const field = fieldRef.current;
     const frame = finderRef.current;

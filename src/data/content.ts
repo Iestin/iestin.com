@@ -4,6 +4,8 @@ import aquariumLog from '../assets/projects/aquarium-log.webp';
 import fetch2m from '../assets/projects/fetch-2m.webp';
 import fetch500k from '../assets/projects/fetch-500k.webp';
 import fetchScene from '../assets/projects/fetch-scene.webp';
+import recallFetch2018Fetch from '../assets/projects/recall-fetch-2018-fetch.webp';
+import recallFetch2018Recall from '../assets/projects/recall-fetch-2018-recall.webp';
 import recallFetchEpisode from '../assets/projects/recall-fetch-episode.webp';
 import recallFetchTrees from '../assets/projects/recall-fetch-trees.webp';
 import stardewNight from '../assets/projects/stardew-night.webp';
@@ -117,7 +119,7 @@ export const projects: Project[] = [
       {
         title: 'How long to train',
         paras: [
-          'The simple task levelled off after about 100,000 of its 500,000 training steps. Fetch was still improving unevenly at 500,000, and I estimated it had only worked out the goal at around 400,000.',
+          'The simple task leveled off after about 100,000 of its 500,000 training steps. Fetch was still improving unevenly at 500,000, and I estimated it had only worked out the goal at around 400,000.',
           'Scaling by that ratio suggested 2 million steps. I ran it, and the curves took on the same shape as the simple task: reward climbing then flattening, random choices falling, episodes getting shorter.',
         ],
         images: [
@@ -128,7 +130,7 @@ export const projects: Project[] = [
           },
           {
             src: fetch2m,
-            alt: 'The same three graphs for Fetch over 2 million steps, each levelling off cleanly.',
+            alt: 'The same three graphs for Fetch over 2 million steps, each leveling off cleanly.',
             caption: 'Fetch at 2 million steps.',
           },
         ],
@@ -147,15 +149,15 @@ export const projects: Project[] = [
     tagline: 'My 2018 senior project, rebuilt in Python',
     stack: ['Python', 'PyTorch', 'Gymnasium', 'Stable-Baselines3', 'Reinforcement learning'],
     body: [
-      'Eight years after my senior project, I am rebuilding it without Unity. The same two games are now plain Python, and the learning algorithm, PPO, is one I wrote myself instead of taking it from a toolkit. It is still in progress.',
+      'Eight years after my senior project, I rebuilt it without Unity. The same two games are now plain Python, and the learning algorithm, PPO, is one I wrote myself instead of taking it from a toolkit. Then I added something new: squirrels, to see whether the dog could learn self-control.',
     ],
     sections: [
       {
         title: 'The same two games',
         paras: [
           'Both are played on a 30 by 30 field with no walls, using the rewards from the 2018 paper. In Recall the dog learns to go to its owner; the name is the dog-training term for coming when called. In Fetch it has to pick up a ball first.',
-          'One thing changed. In 2018 the dog picked the ball up by touching it. Now picking up is an action the dog has to choose, with a switch for the old behaviour so the two can be compared. The dog is also told whether it is carrying the ball, because its 20 rays of sight cannot see a ball it is holding.',
-          'The drawings are made to work without colour: every kind of object has its own shape.',
+          'One thing changed. In 2018 the dog picked the ball up by touching it. Now picking up is an action the dog has to choose, with a switch for the old behavior so the two can be compared. The dog is also told whether it is carrying the ball, because its 20 rays of sight cannot see a ball it is holding.',
+          'The drawings are made to work without color: every kind of object has its own shape.',
         ],
         images: [
           {
@@ -180,10 +182,39 @@ export const projects: Project[] = [
         ],
       },
       {
+        title: 'My own PPO',
+        paras: [
+          'The PPO is written from scratch in PyTorch, from the networks to the training loop, with tests for each part. It matches Stable-Baselines3 on CartPole, a standard test problem, and on both games: 99.9% on Recall and 99.2% on Fetch after 2 million steps.',
+        ],
+      },
+      {
+        title: 'Compared with 2018',
+        paras: [
+          'Set up like 2018, with automatic pickup and three actions, the new curves have the same shapes as the ones in the paper. Reward climbs and then flattens, randomness falls, and episode length spikes while the dog wanders before it learns where to go. The new dog learns faster: Fetch is close to its best score by 500,000 steps, where in 2018 it needed about 600,000.',
+          'Rebuilding it also turned up something odd in the 2018 graphs. Rewards at the end of a game seem to have been counted about three times: Recall levels off near 3, though the most a game can score is 1.',
+        ],
+        images: [
+          {
+            src: recallFetch2018Recall,
+            alt: 'Recall training graphs over 500,000 steps. Top row from 2018, bottom row from the rebuild: reward rises then flattens, entropy falls, and episode length spikes early then settles near 40 steps in both.',
+            caption: 'Recall over 500,000 steps: the 2018 graphs on top, the rebuild below.',
+          },
+          {
+            src: recallFetch2018Fetch,
+            alt: 'Fetch training graphs over 2 million steps. Top row from 2018, bottom row from the rebuild, with the same three shapes as for Recall.',
+            caption: 'Fetch over 2 million steps.',
+          },
+        ],
+      },
+      {
         title: 'Trees and squirrels',
         paras: [
-          'Beyond 2018, the field can now have trees, which block both movement and sight, and squirrels to chase. Chasing one pays a little, but less than reaching the owner, so the question is whether the dog learns to pass up a small reward nearby for a bigger one further off.',
-          'The squirrel can learn as well. Dog and squirrel train in turns, and whichever is not learning is frozen, so to the learner it is just part of the game.',
+          'Beyond 2018, the field can now have trees, which block both movement and sight, and squirrels. They wander, run from the dog and climb a tree to be safe. The dog catches one just by touching it, like an instinct, while picking up the ball stays a skill it has to learn.',
+          'The plan was a test of self-control. A catch is fun right away, but the owner is annoyed by it, so on balance it is a mistake. Getting there took several experiments, and they taught more than the plan did.',
+          'A distraction worth less than the goal is never chased. A reward later counts for less than one now, and a chase delays getting home, so ignoring squirrels was simply the better deal.',
+          'A reward the dog has never had cannot tempt it. A running squirrel was never caught by chance, so the dog never found out that catching paid. It took a first stage with squirrels sitting still.',
+          'Then the timing of the scolding mattered. When the owner\'s annoyance came at the end of the game, the dog kept catching squirrels and then stopped coming home, to put the penalty off. When it came straight after the catch, catches fell from about 0.8 a game to about 0.1, and the dog still came home every time. It is the same rule as in real dog training: correction has to come right away.',
+          'The squirrel can learn as well. Dog and squirrel train in turns, and whichever is not learning is frozen, so to the learner it is just part of the game. Learned squirrels escape about 70% of the time.',
         ],
         images: [
           {
@@ -191,13 +222,6 @@ export const projects: Project[] = [
             alt: 'Four fields side by side, each with hatched circles for trees, a pink diamond for a squirrel, an orange star for the owner and a blue dart for the dog with a dashed trail.',
             caption: 'Four games against squirrels that are learning too. Trees are hatched circles and squirrels are diamonds.',
           },
-        ],
-      },
-      {
-        title: 'My own PPO',
-        paras: [
-          'The PPO is written from scratch in PyTorch, from the networks to the training loop, with tests for each part. It matches Stable-Baselines3 on CartPole, a standard test problem, and on Recall.',
-          'Next is training Fetch with it and comparing the curves with the ones from 2018.',
         ],
       },
     ],
@@ -329,7 +353,7 @@ export const projects: Project[] = [
       {
         title: 'The look',
         paras: [
-          'Wooden frames, parchment, pixel fonts and trees that change colour with the season. All of it is drawn for this app in CSS and small grids of text, not taken from the game.',
+          'Wooden frames, parchment, pixel fonts and trees that change color with the season. All of it is drawn for this app in CSS and small grids of text, not taken from the game.',
         ],
         images: [
           {
@@ -419,7 +443,7 @@ export const projects: Project[] = [
       {
         title: 'How it works',
         paras: [
-          'The windows are a small window manager written for this site: dragging, resizing, stacking, minimising and keyboard focus, with no UI libraries.',
+          'The windows are a small window manager written for this site: dragging, resizing, stacking, minimizing and keyboard focus, with no UI libraries.',
           'Photos are not part of the site itself. They live in a Cloudflare R2 bucket beside a list of titles and tags, and the gallery builds its filters from that list. A small script resizes each photo, strips its location data and uploads it.',
           'Shutterbug, the game, is written from scratch too. It has three levels, limited film and animals that each move in their own way.',
         ],
