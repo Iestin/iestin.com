@@ -215,6 +215,65 @@ body::after {
   background: #fff;
 }
 
+.project-zoom {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.project-zoom:focus-visible img {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The zoomed view: the image as large as the screen allows, over everything. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: rgba(31, 53, 41, 0.88);
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 96px);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lightbox-caption {
+  margin: 0;
+  max-width: 900px;
+  color: var(--paper);
+  font-size: 14px;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .project-figure figcaption {
   margin-top: 4px;
   font-size: 13px;

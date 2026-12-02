@@ -1,4 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { projects } from '../data/content';
+import type { ProjectImage } from '../data/content';
 import type { AppProps } from './index';
 
 export function Projects({ openProject }: AppProps) {
@@ -63,10 +66,7 @@ export function ProjectDetail({ win }: AppProps) {
             <p key={para}>{para}</p>
           ))}
           {section.images?.map((image) => (
-            <figure key={image.src} className="project-figure">
-              <img src={image.src} alt={image.alt} loading="lazy" />
-              <figcaption>{image.caption}</figcaption>
-            </figure>
+            <ZoomableFigure key={image.src} image={image} />
           ))}
         </section>
       ))}
@@ -85,5 +85,66 @@ export function ProjectDetail({ win }: AppProps) {
         </p>
       )}
     </div>
+  );
+}
+
+/** A write-up image that opens full size, over the whole page, when clicked. */
+function ZoomableFigure({ image }: { image: ProjectImage }) {
+  const [open, setOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
+  const closer = useRef<HTMLButtonElement>(null);
+
+  // Move keyboard focus into the zoomed view when it opens, and back to the
+  // image when it closes, so keyboard users don't lose their place.
+  useEffect(() => {
+    if (open) closer.current?.focus();
+  }, [open]);
+
+  const close = () => {
+    setOpen(false);
+    opener.current?.focus();
+  };
+
+  return (
+    <figure className="project-figure">
+      <button
+        ref={opener}
+        type="button"
+        className="project-zoom"
+        onClick={() => setOpen(true)}
+        aria-label={`Enlarge: ${image.alt}`}
+      >
+        <img src={image.src} alt={image.alt} loading="lazy" />
+      </button>
+      <figcaption>{image.caption}</figcaption>
+      {open &&
+        // A portal draws the zoomed view at the top of the page instead of
+        // inside the project window, so it can cover the whole screen.
+        createPortal(
+          <div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={image.caption}
+            onClick={close}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                // React passes key presses up to the project window even
+                // from a portal, and Escape there closes the window. Stop it
+                // here so Escape only closes the zoomed view.
+                e.stopPropagation();
+                close();
+              }
+            }}
+          >
+            <img src={image.src} alt={image.alt} />
+            <p className="lightbox-caption">{image.caption}</p>
+            <button ref={closer} type="button" className="lightbox-close" aria-label="Close">
+              ×
+            </button>
+          </div>,
+          document.body,
+        )}
+    </figure>
   );
 }

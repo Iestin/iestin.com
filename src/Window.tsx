@@ -72,7 +72,7 @@ export function Window({ win, active, wm, children }: Props) {
           {win.title}
         </h2>
         <div className="window-controls">
-          <button type="button" aria-label="Minimise" onClick={() => wm.minimize(win.id)}>
+          <button type="button" aria-label="Minimize" onClick={() => wm.minimize(win.id)}>
             <svg viewBox="0 0 12 12" aria-hidden="true">
               <path d="M2 9.5h8" />
             </svg>
@@ -80,7 +80,7 @@ export function Window({ win, active, wm, children }: Props) {
           <button
             type="button"
             className="ctl-max"
-            aria-label={win.maximized ? 'Restore' : 'Maximise'}
+            aria-label={win.maximized ? 'Restore' : 'Maximize'}
             onClick={() => wm.toggleMax(win.id)}
           >
             <svg viewBox="0 0 12 12" aria-hidden="true">
